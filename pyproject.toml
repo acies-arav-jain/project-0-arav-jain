@@ -1,35 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+
 [project]
-name = "app"
+name = "project-0"
 version = "0.1.0"
-description = "Project template"
-readme = "README.md"
+description = "Document cleaning and ingestion CLI"
 requires-python = ">=3.11"
 dependencies = [
-    "pydantic-settings>=2.4",
+    "emoji>=2.0",
+    "pydantic"
 ]
 
-[dependency-groups]
-dev = [
-    "pytest>=8.0",
-    "ruff>=0.6",
-]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+[project.scripts]
+chunker = "app.cli:main"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/app"]
 
-[tool.ruff]
-line-length = 100
-target-version = "py311"
-src = ["src", "tests"]
+[tool.setuptools.packages.find]
+where = ["src"]
 
-[tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
 pythonpath = ["src"]
-addopts = "-ra"
+testpaths = ["tests"]
